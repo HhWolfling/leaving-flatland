@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3efe7">
+  <meta name="description" content="A material atelier for Cantor geometry and supported liquid droplets. Explore gold, jelly, glass, gravity and surface tension.">
+  <title>Leaving Flatland — One Line, Many Worlds</title>
+  <style>
+:root{color-scheme:light;--paper:#f3efe7;--ink:#302f2b;--muted:#6d6c64;--line:#d7d1c5;--green:#4c6258;--focus:#794d9b;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 var(--sans)}button,input,select{font:inherit}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}a{color:inherit;text-underline-offset:4px}button{border:1px solid var(--line);border-radius:5px;background:transparent;padding:9px 13px;transition:background .15s,border-color .15s}button:hover:enabled{background:#e8e2d7}button[aria-pressed=true]{border-color:var(--ink);background:#e7e1d5}button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}button.primary:hover:enabled{background:#4b4c42}.quiet{border-color:transparent}.masthead{padding:23px 4vw;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line)}.wordmark{display:flex;gap:14px;align-items:center;text-decoration:none;letter-spacing:.13em;font-size:12px;font-weight:600}.monogram{font:italic 38px/1 var(--serif);letter-spacing:-.08em;border-right:1px solid var(--line);padding-right:17px}.wordmark small{display:block;font:italic 14px/1.5 var(--serif);letter-spacing:0;font-weight:400;margin-top:3px}.header-actions{display:flex;gap:5px;flex-wrap:wrap}.primary span{margin-left:12px}main{max-width:1480px;padding:38px 4vw 0;margin:auto}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}.eyebrow,.section-number{font-size:10px;font-weight:600;letter-spacing:.16em;margin:0;color:var(--muted)}h1{font:400 clamp(32px,3.8vw,52px)/1.12 var(--serif);margin:9px 0 11px;letter-spacing:-.035em}.lede{color:var(--muted);margin:0;font-size:14px}.mode-switch{display:flex;flex-shrink:0;border-bottom:1px solid var(--line);gap:8px}.mode-switch button{border:0;border-radius:0;font-size:10px;letter-spacing:.07em;color:var(--muted);padding:11px 15px;border-bottom:2px solid transparent;background:transparent}.mode-switch button span{font-size:13px;margin-left:10px;letter-spacing:0}.mode-switch button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:36px}.exhibit{min-width:0}.exhibit-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;min-height:44px}.exhibit-heading h2{font:400 25px/1.1 var(--serif);margin:3px 0 0}.renderer-label{font-size:10px;letter-spacing:.09em;border:1px solid var(--line);padding:5px 8px;border-radius:3px}.stage{position:relative;background:#11121b;overflow:hidden;border-radius:3px}canvas{display:block;width:100%;height:clamp(440px,51vw,690px);touch-action:pan-y}.stage-top,.stage-bottom{position:absolute;left:22px;right:22px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;color:#eee9df;text-shadow:0 1px 5px #000;z-index:1}.stage-top{top:19px;font-size:9px;letter-spacing:.15em}.stage-bottom{bottom:19px;font-size:11px;letter-spacing:.025em}.stage-message{position:absolute;inset:30% 8% auto;text-align:center;max-width:500px;margin:auto;background:#11121bee;color:#f5eee4;padding:22px;border:1px solid #ffffff25;border-radius:6px;line-height:1.6}.view-tools{display:flex;justify-content:space-between;gap:8px;margin:12px 0 22px}.camera-buttons{display:flex;gap:5px}.view-tools button{font-size:12px;padding:5px 10px}.measurements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:17px;gap:15px}.measurements span{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.measurements strong{font:400 28px/1.1 var(--serif);font-variant-numeric:tabular-nums}.model-status{font-size:12px;color:var(--muted);line-height:1.6;margin:18px 0 0;max-width:780px}.controls{border-left:1px solid var(--line);padding-left:27px}.control-section{margin-bottom:25px;padding-bottom:24px;border-bottom:1px solid var(--line)}.section-label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:15px;gap:10px}.section-label h2{font:400 22px/1 var(--serif);margin:0}.section-label>span{font-size:8px;letter-spacing:.14em;color:var(--muted)}.materials{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.materials button{padding:9px 2px 8px;font-size:10px;border:1px solid transparent;border-radius:5px}.materials button[aria-pressed=true]{border-color:#b9af9d;background:#eae4d8}.material-sample{display:block;width:40px;height:40px;margin:0 auto 7px;border-radius:50%;box-shadow:0 3px 9px #302f2b20}.material-sample.alloy{background:linear-gradient(140deg,#d39a45 8%,#fff5cd 29%,#b07a32 42%,#443e45 51%,#e0eaf0 68%,#d1a459 87%)}.material-sample.jelly{background:radial-gradient(circle at 30% 23%,#fff 0%,#b3f2e0 13%,#9fb5f080 48%,#b48ad3 79%,#66d4c2 97%);box-shadow:inset 1px 1px 2px #fff,0 3px 9px #302f2b20}.material-sample.droplets{background:radial-gradient(circle at 30% 26%,#fff 1%,#f6d5e9 8%,#c6a9dc55 40%,#da93b670 68%,#f7d7e9 88%,#8d6989);width:35px;height:35px;margin-top:5px}.slider-field{margin-top:17px}.slider-field label{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:7px}.slider-field output{font-variant-numeric:tabular-nums;color:var(--muted)}input[type=range]{width:100%;height:20px;margin:0;accent-color:var(--green);cursor:pointer}input[type=number],select{width:100%;min-width:0;border:1px solid #c9c1b2;border-radius:4px;background:#faf7f0;color:var(--ink);padding:10px 9px;font-size:12px}select{margin-top:7px}.select-field{display:block;font-size:12px}.palettes{display:flex;gap:7px}.palettes button{padding:5px;border-color:transparent;border-radius:4px;flex:1}.palettes button[aria-pressed=true]{border-color:#8f8475;background:transparent}.palettes i{display:block;height:18px;border-radius:3px;background:linear-gradient(90deg,var(--swatch-a) 0%,var(--swatch-a) 34%,var(--swatch-b) 34%,var(--swatch-b) 67%,var(--swatch-c) 67%)}.colour-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}.colour-fields label{font-size:10px;color:var(--muted)}input[type=color]{display:block;border:0;padding:0;width:100%;height:29px;margin-top:6px;background:transparent;cursor:pointer}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:1px solid #0002;border-radius:3px}.numeric-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.numeric-fields label{font-size:10px}.numeric-fields input{margin-top:6px;font-variant-numeric:tabular-nums;font-size:13px}.field-note{font-size:11px;line-height:1.55;color:var(--muted);margin:8px 0 0}.small-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.small-actions button{font-size:11px;padding:5px 8px}.notes{font-size:12px;color:var(--muted);line-height:1.65}.notes summary{font-size:12px;color:var(--ink);cursor:pointer}.notes p{margin:10px 0}.notes a{display:block;margin:10px 0}.reset-all{margin-top:22px;width:100%;font-size:11px;color:var(--muted)}.feedback{min-height:32px;padding:6px 0;color:var(--green);font-size:12px}.feedback.error{color:#8e342b}.notice{padding:15px;border:1px solid #b87d45;background:#fff2df}.series-note{padding:25px 0 35px;border-top:1px solid var(--line);display:grid;grid-template-columns:150px 1fr auto;gap:20px;align-items:center}.series-note p{font:400 20px/1.5 var(--serif);margin:0;max-width:650px}.series-note a{font-size:12px}footer{margin:0 4vw;padding:22px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px;letter-spacing:.04em}[hidden]{display:none!important}
+@media(min-width:1500px){canvas{height:720px}}
+@media(max-width:1050px){.workspace{grid-template-columns:minmax(0,1fr) 270px;gap:24px}.controls{padding-left:20px}.intro{align-items:flex-start}.mode-switch{margin-top:7px}.mode-switch button{padding:9px}.mode-switch button span{margin-left:5px}.series-note{grid-template-columns:120px 1fr}.series-note a{grid-column:2}}
+@media(max-width:800px){.masthead{padding:17px 5vw;flex-wrap:wrap}.header-actions{margin-left:auto}.header-actions button{padding:8px 9px;font-size:12px}.intro{display:block;margin-bottom:24px}.mode-switch{margin-top:22px;width:max-content}.workspace{grid-template-columns:1fr;gap:30px}.controls{border-left:0;padding-left:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.control-section{min-width:0}.notes{grid-column:1/-1}.reset-all{grid-column:1/-1;width:auto;justify-self:start;margin-top:14px}main{padding:28px 5vw 0}canvas{height:580px}.series-note{grid-template-columns:1fr;gap:10px}.series-note a{grid-column:1}.measurements strong{font-size:26px}}
+@media(max-width:480px){.wordmark{font-size:10px;gap:11px}.wordmark small{font-size:12px}.monogram{font-size:33px;padding-right:12px}.header-actions{margin:0;justify-content:flex-end;width:100%}.header-actions .quiet{padding-left:0;margin-right:8px}.header-actions .primary{margin-left:auto}.controls{display:block}canvas{height:460px}.stage-top,.stage-bottom{left:15px;right:15px}.stage-bottom{font-size:10px}.view-tools button{padding:6px 8px}.view-tools{gap:4px}.camera-buttons{gap:3px}.measurements{gap:8px}.measurements strong{font-size:24px}.measurements span{font-size:10px}.numeric-fields input,select{font-size:16px}.colour-fields label{font-size:12px}footer{font-size:9px}.stage-message{inset:25% 7% auto;font-size:12px}h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#" aria-label="Leaving Flatland home"><span class="monogram" aria-hidden="true">Lf</span><span>LEAVING FLATLAND<small>One line, many worlds</small></span></a>
+    <div class="header-actions">
+      <button id="import-preset" class="quiet">Open preset</button>
+      <button id="save-preset" class="quiet">Save preset</button>
+      <button id="export-png" class="primary">Save image <span aria-hidden="true">↗</span></button>
+      <input id="preset-file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <div><p class="eyebrow">AN ATELIER FOR MATHEMATICAL MATERIALS</p><h1>A rule becomes a body.</h1><p class="lede">Give a construction a material. Give that material a world.</p></div>
+      <div class="mode-switch" aria-label="Study mode">
+        <button data-mode="atelier" aria-pressed="true">01 <span>Atelier</span></button>
+        <button data-mode="capillary" aria-pressed="false">02 <span>Capillary lab</span></button>
+      </div>
+    </div>
+    <p id="startup-message" class="notice" role="alert" hidden>For the source version, run <code>npm run dev</code>. To open directly, use <code>dist/leaving-flatland.html</code>.</p>
+    <div class="workspace">
+      <section class="exhibit" aria-label="Material study">
+        <div class="exhibit-heading"><div><span class="section-number" id="study-number">STUDY 01</span><h2 id="study-title">The first absence</h2></div><span id="render-kind" class="renderer-label">Starting</span></div>
+        <div class="stage" id="stage-wrap">
+          <canvas id="scene" aria-label="Three-dimensional artistic interpretation of a finite Cantor construction">Interactive material rendering. The text below gives the construction or physical measurements.</canvas>
+          <div class="stage-top"><span id="stage-mode">ARTISTIC CONSTRUCTION</span><span id="stage-label">Stage 4</span></div>
+          <div id="stage-message" class="stage-message" role="status" hidden></div>
+          <div class="stage-bottom"><span id="stage-caption">Molten alloy · gold &amp; silver</span><span id="drag-hint">Drag to orbit</span></div>
+        </div>
+        <div class="view-tools">
+          <div class="camera-buttons" aria-label="Camera controls"><button id="rotate-left" aria-label="Rotate left">↶</button><button id="rotate-right" aria-label="Rotate right">↷</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-camera">Reset view</button></div>
+          <button id="orbit-toggle" aria-pressed="false">Orbit light</button>
+        </div>
+        <div class="measurements" aria-live="polite" id="measurements"><div><span id="metric-label-1">Retained intervals</span><strong id="metric-1">16</strong></div><div><span id="metric-label-2">Length retained</span><strong id="metric-2">19.75%</strong></div><div><span id="metric-label-3">Limiting dimension</span><strong id="metric-3">0.631</strong></div></div>
+        <p id="model-status" class="model-status" role="status">Finite Cantor intervals; thickness, hanging threads and deformation are artistic.</p>
+      </section>
+      <aside class="controls" aria-label="Study controls">
+        <section class="control-section">
+          <div class="section-label"><h2>Material</h2><span>THE SURFACE</span></div>
+          <div class="materials" aria-label="Visual material">
+            <button data-material="alloy" aria-pressed="true"><span class="material-sample alloy" aria-hidden="true"></span>Molten alloy</button>
+            <button data-material="jelly" aria-pressed="false"><span class="material-sample jelly" aria-hidden="true"></span>Jelly</button>
+            <button data-material="droplets" aria-pressed="false"><span class="material-sample droplets" aria-hidden="true"></span>Droplets</button>
+          </div>
+          <div class="slider-field"><label for="roughness">Surface roughness <output id="roughness-value">0.18</output></label><input id="roughness" type="range" min="0.04" max="0.8" step="0.01" value="0.18"></div>
+          <div class="slider-field" id="ior-field" hidden><label for="ior">Refraction index <output id="ior-value">1.45</output></label><input id="ior" type="range" min="1.05" max="2.1" step="0.01" value="1.45"></div>
+        </section>
+        <section class="control-section">
+          <div class="section-label"><h2>Palette</h2><span>THE SURROUNDINGS</span></div>
+          <div class="palettes" aria-label="Palette presets"><button data-palette="alloy" aria-label="Gold and silver" aria-pressed="true"><i style="--swatch-a:#edbd65;--swatch-b:#c9dfef;--swatch-c:#11121b"></i></button><button data-palette="tide" aria-label="Iridescent tide" aria-pressed="false"><i style="--swatch-a:#67dfcf;--swatch-b:#ba99f8;--swatch-c:#101a2b"></i></button><button data-palette="cherry" aria-label="Cherry and moonlight" aria-pressed="false"><i style="--swatch-a:#ed80ad;--swatch-b:#c4cefa;--swatch-c:#221322"></i></button><button data-palette="moss" aria-label="Gold and moss" aria-pressed="false"><i style="--swatch-a:#e7bd6a;--swatch-b:#a9bf91;--swatch-c:#101f18"></i></button></div>
+          <div class="colour-fields"><label for="colour-a">First colour<input id="colour-a" type="color" value="#edbd65"></label><label for="colour-b">Second colour<input id="colour-b" type="color" value="#c9dfef"></label><label for="background">Background<input id="background" type="color" value="#11121b"></label></div>
+          <div class="slider-field"><label for="light-angle">Light direction <output id="light-angle-value">0°</output></label><input id="light-angle" type="range" min="-180" max="180" step="1" value="0"></div>
+          <div class="slider-field"><label for="exposure">Exposure <output id="exposure-value">1.45</output></label><input id="exposure" type="range" min="0.3" max="3" step="0.05" value="1.45"></div>
+        </section>
+        <section id="atelier-controls" class="control-section">
+          <div class="section-label"><h2>Construction</h2><span>THE RULE</span></div>
+          <label class="select-field" for="rule">Removal rule<select id="rule"><option value="0.3333333333333333">Remove the middle third</option><option value="0.25">Remove the middle half</option><option value="0.5">Bisect; remove nothing</option></select></label>
+          <div class="slider-field"><label for="depth">Construction stage <output id="depth-value">4</output></label><input id="depth" type="range" min="0" max="5" step="1" value="4"></div>
+          <div class="slider-field"><label for="flow">Artistic gesture <output id="flow-value">0.55</output></label><input id="flow" type="range" min="0" max="1.5" step="0.05" value="0.55"></div>
+          <p class="field-note">The hanging threads show ancestry. Their sag and droplets are an artistic interpretation.</p>
+        </section>
+        <section id="physics-controls" class="control-section" hidden>
+          <div class="section-label"><h2>Capillarity</h2><span>THE PHYSICAL MODEL</span></div>
+          <label class="select-field" for="fluid">Reference fluid<select id="fluid"><option value="gold">Liquid gold · 1400 K</option><option value="water">Water reference · 20 °C</option><option value="custom">Custom parameters</option></select></label>
+          <div class="numeric-fields"><label for="surface-tension">Surface tension · N/m<input id="surface-tension" type="number" min="0.01" max="5" step="any" value="1.12855"></label><label for="density">Density · kg/m³<input id="density" type="number" min="1" max="25000" step="any" value="17309.28"></label></div>
+          <div class="slider-field"><label for="drop-radius">Drop scale · mm <output id="drop-radius-value">0.90</output></label><input id="drop-radius" type="range" min="0.1" max="3" step="0.05" value="0.9"></div>
+          <p class="field-note">Radius of a sphere with the same volume.</p>
+          <div class="slider-field"><label for="gravity">Gravity · m/s² <output id="gravity-value">9.81</output></label><input id="gravity" type="range" min="0" max="40" step="any" value="9.80665"></div>
+          <div class="small-actions"><button id="zero-gravity">Zero gravity</button><button id="earth-gravity">Earth gravity</button></div>
+          <div class="slider-field"><label for="support">Support radius / drop scale <output id="support-value">0.55</output></label><input id="support" type="range" min="0.2" max="0.85" step="0.01" value="0.55"></div>
+          <p class="field-note">A stationary, axisymmetric drop on a circular support. Each solve keeps its volume fixed. The display fits the drop to the frame.</p>
+          <div class="small-actions"><button id="export-profile" disabled>Export profile CSV</button><button id="export-model" disabled>Export model JSON</button></div>
+        </section>
+        <details class="notes"><summary>What is being calculated?</summary><div id="calculation-note"><p>The intervals follow a finite Cantor construction. The shader adds reflection and an artistic interpretation of transmission. Materials and light do not change interval locations.</p><p>The dimension shown belongs to the infinite limiting set. A finite union of positive-length intervals has dimension 1.</p></div><a href="#offline-physics">Model notes and limits ↗</a></details>
+        <button id="reset-all" class="reset-all">Return to the first study</button>
+      </aside>
+    </div>
+    <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+    <section class="series-note"><span class="section-number">THE NEXT QUESTIONS</span><p>What survives a change of material? What changes with scale? When does a visual resemblance become a structural match?</p><a href="#offline-series">The six-study series ↗</a></section>
+    <section class="series-note" id="offline-physics" style="display:block">
+      <p class="eyebrow">MODEL NOTES / INCLUDED IN THE SINGLE FILE</p>
+      <h2>Shape, material, and light</h2>
+      <p>The atelier constructs finite Cantor intervals. The thickness, hanging threads, sag and beads are artistic. Bisecting while retaining both halves leaves the interval intact; removing an open middle region is a different rule.</p>
+      <p style="margin-top:16px">The capillary lab solves stationary Young–Laplace shapes for a drop held by a circular support. Its volume is 4πR³/3, where R is the chosen drop scale. Gravity, density and surface tension determine a dimensionless Bond number, ΔρgR²/σ. The solver searches a bounded compact branch and holds volume and support radius fixed during each solve.</p>
+      <p style="margin-top:16px">The gold reference uses 1400 K: density 17,309.28 kg/m³ and surface tension 1.12855 N/m. These are nominal values from published fits, not exact material constants. Water uses a 20 °C reference. Gas density is neglected in both presets. No motion, viscosity, heating, breakup, stability or jelly rheology is calculated. A failed search is not a prediction of detachment.</p>
+      <p style="margin-top:16px">Colours, background, roughness and the artistic reflection/refraction shaders do not change the solved shape. The display scales the drop to fit the frame. Exports retain physical units: profile CSV in millimetres and microlitres, model JSON with parameters and numerical metadata.</p>
+      <p style="margin-top:16px;font:14px/1.6 var(--sans)">Sources: <a href="https://iapws.org/public/documents/CH-L9/Surf-H2O-2014.pdf">IAPWS water tension</a> · <a href="https://link.springer.com/article/10.1007/BF03214876">Liquid-gold density</a> · <a href="https://link.springer.com/article/10.1007/s12217-021-09883-7">Liquid-gold surface tension</a>. The source archive includes the equations, validation record and full references.</p>
+    </section>
+    <section class="series-note" id="offline-series" style="display:block">
+      <p class="eyebrow">ONE LINE, MANY WORLDS / THE SERIES</p>
+      <h2>Six studies, one developing atelier</h2>
+      <ol style="font:17px/1.8 var(--serif)">
+        <li>The First Absence — change the removal rule and material. Implemented here.</li>
+        <li>An Address Made of Choices — name intervals by left/right descent. Planned.</li>
+        <li>A World Inside a World — inspect scaled copies. Planned.</li>
+        <li>Measuring the Dust — compare box counts and limiting dimension. Planned.</li>
+        <li>The Stair That Climbs — explore finite Cantor-function approximations. Planned.</li>
+        <li>Creation Grammars — compare an explicitly defined story's operations with a mathematical construction. Planned.</li>
+      </ol>
+      <p>A visual resemblance is a starting observation. A structural match requires an explicit mapping and a test of what changes when the rule changes. Mythological and magical interpretations remain identified as interpretations. Before disputing a claim, state the exact claim, the evidence, and the scope of the disagreement.</p>
+    </section>
+
+  </main>
+  <footer><span>A study in rules, matter, and light.</span><span>LEAVING FLATLAND / v0.1.0</span></footer>
+  <script>if(location.protocol==='file:')document.getElementById('startup-message').hidden=false;</script>
+  <script>
+'use strict';
+window.FLATLAND_STANDALONE=true;
+(()=>{const __modules=Object.create(null);
+__modules["src/rendering/shaders.mjs"]=(()=>{
+// Analytic studio lighting, GGX reflection and stylized transmission.
+// Optical appearance is an artistic shader, not calibrated spectral optics.
+const vertexShader = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPosition;
+layout(location=1) in vec3 aNormal;
+layout(location=2) in float aTint;
+uniform mat4 uViewProjection;
+out vec3 vPosition;
+out vec3 vNormal;
+out float vTint;
+void main(){vPosition=aPosition;vNormal=aNormal;vTint=aTint;gl_Position=uViewProjection*vec4(aPosition,1.0);}
+`;
+
+const fragmentShader = `#version 300 es
+precision highp float;
+in vec3 vPosition;
+in vec3 vNormal;
+in float vTint;
+uniform vec3 uCamera;
+uniform vec3 uColourA;
+uniform vec3 uColourB;
+uniform vec3 uBackground;
+uniform float uRoughness;
+uniform float uIor;
+uniform float uExposure;
+uniform float uLightAngle;
+uniform int uMaterial;
+out vec4 fragColor;
+const float PI=3.14159265359;
+vec3 environment(vec3 d,float rough){
+  float c=cos(uLightAngle),s=sin(uLightAngle);
+  d=vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);
+  vec3 base=mix(uBackground*.42+vec3(.006),uBackground*.92+vec3(.018),smoothstep(-.4,.8,d.y));
+  float width=.065+rough*.25;
+  float strip=exp(-pow((d.y-.37)/width,2.0))*smoothstep(-.45,.35,d.z);
+  float side=exp(-pow((d.x+.60)/(.09+rough*.18),2.0))*smoothstep(-.8,.7,d.y)*smoothstep(-.6,.6,d.z);
+  float rim=exp(-pow((d.x-.80)/(.07+rough*.12),2.0))*smoothstep(-.7,.4,d.z);
+  return base+strip*vec3(3.2,2.8,2.25)+side*vec3(2.2,2.5,3.0)+rim*vec3(1.7,1.2,.9);
+}
+vec3 fresnel(float c,vec3 f0){return f0+(1.0-f0)*pow(clamp(1.0-c,0.0,1.0),5.0);}
+float distribution(float nh,float a){float a2=a*a;float d=nh*nh*(a2-1.0)+1.0;return a2/(PI*d*d+1e-6);}
+float geometry(float nv,float k){return nv/(nv*(1.0-k)+k);}
+vec3 directLight(vec3 N,vec3 V,vec3 L,vec3 radiance,vec3 base,vec3 f0,float metal){
+  vec3 H=normalize(V+L);float nl=max(dot(N,L),0.0),nv=max(dot(N,V),.0001),nh=max(dot(N,H),0.0);
+  float a=max(.025,uRoughness*uRoughness),k=pow(uRoughness+1.0,2.0)/8.0;
+  vec3 F=fresnel(max(dot(H,V),0.0),f0);
+  vec3 spec=distribution(nh,a)*geometry(nv,k)*geometry(nl,k)*F/max(4.0*nv*nl,.0001);
+  return ((1.0-F)*(1.0-metal)*base/PI+spec)*radiance*nl;
+}
+vec3 tonemap(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.0,1.0);}
+vec3 toSrgb(vec3 x){return mix(12.92*x,1.055*pow(max(x,vec3(0)),vec3(1.0/2.4))-.055,step(vec3(.0031308),x));}
+void main(){
+  vec3 N=normalize(vNormal);if(!gl_FrontFacing)N=-N;
+  vec3 V=normalize(uCamera-vPosition);
+  vec3 base=mix(uColourA,uColourB,smoothstep(.15,.85,vTint));
+  float metal=uMaterial==0?1.0:0.0;
+  float dielectric=pow((uIor-1.0)/(uIor+1.0),2.0);
+  vec3 f0=mix(vec3(dielectric),base,metal);
+  vec3 F=fresnel(max(dot(N,V),0.0),f0);
+  vec3 R=reflect(-V,N);
+  vec3 reflected=environment(R,uRoughness)*F;
+  vec3 light=directLight(N,V,normalize(vec3(-3.2,4.0,3.5)-vPosition),vec3(2.4,2.1,1.7),base,f0,metal);
+  light+=directLight(N,V,normalize(vec3(3.5,.4,2.0)-vPosition),vec3(.7,.9,1.2),base,f0,metal);
+  vec3 colour=reflected+light;
+  if(uMaterial!=0){
+    vec3 T=refract(-V,N,1.0/uIor);
+    vec3 transmitted=environment(T,.12)*mix(vec3(1),sqrt(max(base,vec3(.001))),uMaterial==1?.7:.3);
+    float thickness=1.0-max(dot(N,V),0.0);
+    vec3 absorption=exp(-(.25+thickness*2.0)*(vec3(1)-base));
+    colour=mix(transmitted*absorption,base*.18,uMaterial==1?.25:.05)*(1.0-F)+reflected+light*.45;
+    vec3 iridescence=.5+.5*cos(vec3(0,2.094,4.188)+thickness*9.0+vPosition.y*.35);
+    colour+=iridescence*pow(thickness,3.0)*(uMaterial==1?.22:.12);
+  }
+  fragColor=vec4(toSrgb(tonemap(colour*uExposure)),1.0);
+}
+`;
+
+const backgroundVertex = `#version 300 es
+precision highp float;
+out vec2 vUV;
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));vUV=p;gl_Position=vec4(p*2.0-1.0,0,1);}
+`;
+
+const backgroundFragment = `#version 300 es
+precision highp float;
+in vec2 vUV;
+uniform vec3 uBackground;
+uniform vec3 uColourA;
+uniform vec3 uColourB;
+out vec4 fragColor;
+vec3 toSrgb(vec3 x){return mix(12.92*x,1.055*pow(max(x,vec3(0)),vec3(1.0/2.4))-.055,step(vec3(.0031308),x));}
+void main(){vec2 p=vUV-.5;float vignette=1.0-.28*dot(p,p);float glow=exp(-dot(p-vec2(-.2,.2),p-vec2(-.2,.2))*7.0);
+vec3 colour=uBackground*vignette+mix(uColourA,uColourB,vUV.x)*glow*.009;
+fragColor=vec4(toSrgb(colour),1);}
+`;
+
+return {vertexShader,fragmentShader,backgroundVertex,backgroundFragment};
+})();
+__modules["src/geometry/cantor.mjs"]=(()=>{
+/** Exact finite interval construction, apart from IEEE-754 rounding. */
+function cantorLevels(depth = 4, ratio = 1 / 3) {
+  if (!Number.isInteger(depth) || depth < 0 || depth > 8) throw new RangeError('Stage must be an integer from 0 to 8.');
+  if (!Number.isFinite(ratio) || ratio <= 0 || ratio > 0.5) throw new RangeError('Child ratio must be in (0, 0.5].');
+  const levels = [[{left: 0, right: 1, address: ''}]];
+  for (let n = 1; n <= depth; n++) {
+    levels.push(levels[n - 1].flatMap(({left, right, address}) => {
+      const length = (right - left) * ratio;
+      return [{left, right: left + length, address: address + 'L'}, {left: right - length, right, address: address + 'R'}];
+    }));
+  }
+  return levels;
+}
+
+function cantorMetrics(depth, ratio) {
+  cantorLevels(depth, ratio);
+  return {count: 2 ** depth, retainedLength: (2 * ratio) ** depth, limitDimension: Math.log(2) / Math.log(1 / ratio)};
+}
+
+return {cantorLevels,cantorMetrics};
+})();
+__modules["src/rendering/math.mjs"]=(()=>{
+const subtract = (a, b) => a.map((v, i) => v - b[i]);
+const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const dot = (a, b) => a.reduce((s, v, i) => s + v*b[i], 0);
+function normalize(a) {const n = Math.hypot(...a); return n > 1e-12 ? a.map(v => v / n) : [0, 1, 0];}
+function perspective(fov, aspect, near, far) {
+  const f = 1 / Math.tan(fov / 2), nf = 1 / (near - far);
+  return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+}
+function lookAt(eye, target, up = [0,1,0]) {
+  const z = normalize(subtract(eye,target)), x = normalize(cross(up,z)), y = cross(z,x);
+  return new Float32Array([x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, -dot(x,eye),-dot(y,eye),-dot(z,eye),1]);
+}
+function multiply(a, b) {
+  const out = new Float32Array(16);
+  for(let col=0;col<4;col++)for(let row=0;row<4;row++)for(let k=0;k<4;k++)out[col*4+row]+=a[k*4+row]*b[col*4+k];
+  return out;
+}
+function hexToLinear(hex) {
+  return [1,3,5].map(i => {const v = parseInt(hex.slice(i,i+2),16)/255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4;});
+}
+
+return {subtract,cross,dot,normalize,perspective,lookAt,multiply,hexToLinear};
+})();
+__modules["src/geometry/meshes.mjs"]=(()=>{
+const {cantorLevels}=__modules["src/geometry/cantor.mjs"];
+const {normalize, cross, subtract}=__modules["src/rendering/math.mjs"];
+class MeshBuilder {
+  constructor(){this.vertices=[];}
+  triangle(a,b,c){
+    const ab=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],ac=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=cross(ab,ac);
+    if(n[0]*a[3]+n[1]*a[4]+n[2]*a[5]<0)this.vertices.push(...a,...c,...b);
+    else this.vertices.push(...a,...b,...c);
+  }
+  surface(uCount,vCount,evaluate){
+    const grid=[];
+    for(let i=0;i<=uCount;i++){const row=[];for(let j=0;j<=vCount;j++)row.push(evaluate(i/uCount,j/vCount));grid.push(row);}
+    for(let i=0;i<uCount;i++)for(let j=0;j<vCount;j++){
+      const a=grid[i][j],b=grid[i+1][j],c=grid[i+1][j+1],d=grid[i][j+1];
+      this.triangle(a,b,c);this.triangle(a,c,d);
+    }
+  }
+  finish(){return new Float32Array(this.vertices);}
+}
+
+function tube(builder, curve, radius, tint, segments=32, sides=14){
+  builder.surface(segments,sides,(u,v)=>{
+    const p=curve(u), before=curve(Math.max(0,u-0.001)),after=curve(Math.min(1,u+0.001));
+    const tangent=normalize(subtract(after,before));
+    const base=normalize(cross(tangent,Math.abs(tangent[2])<0.9?[0,0,1]:[0,1,0]));
+    const binormal=cross(tangent,base), a=v*Math.PI*2;
+    const normal=base.map((x,i)=>x*Math.cos(a)+binormal[i]*Math.sin(a));
+    const r=typeof radius==='function'?radius(u):radius;
+    return [...p.map((x,i)=>x+r*normal[i]),...normal,typeof tint==='function'?tint(u):tint];
+  });
+}
+
+function ellipsoid(builder,center,radii,tint,pear=0){
+  const small=Math.max(...radii)<.05;
+  builder.surface(small?8:18,small?10:20,(u,v)=>{
+    const phi=u*Math.PI,theta=v*2*Math.PI, yy=Math.cos(phi);
+    const swell=1-pear*yy;
+    const q=[Math.sin(phi)*Math.cos(theta)*swell,yy,Math.sin(phi)*Math.sin(theta)*swell];
+    const p=q.map((x,i)=>center[i]+radii[i]*x);
+    // Surface normal from independent meridian derivatives (including pear shape).
+    const dr=Math.cos(phi)*swell+pear*Math.sin(phi)**2,dy=-Math.sin(phi);
+    const n=normalize([-dy*Math.cos(theta)/radii[0],dr/radii[1],-dy*Math.sin(theta)/radii[2]]);
+    return [...p,...n,tint];
+  });
+}
+
+function buildAtelier({stage=4,ratio=1/3,flow=0.5,material='alloy'}={}){
+  const mesh=new MeshBuilder(), rows=cantorLevels(stage,ratio);
+  const span=5.5, top=stage*0.43;
+  rows.forEach((row,n)=>{
+    const y=top-n*0.86;
+    for(const interval of row){
+      const x0=(interval.left-0.5)*span,x1=(interval.right-0.5)*span,length=x1-x0,mid=(x0+x1)/2;
+      const radius=Math.min(length*0.18,0.12*0.87**n),tint=(mid/span+0.5);
+      if(material==='droplets'){
+        tube(mesh,u=>[x0+length*u,y,0],Math.max(0.006,radius*0.11),tint,8,7);
+        ellipsoid(mesh,[mid,y,0],[Math.min(length*.24,.34),Math.min(length*.24,.34),Math.min(length*.24,.34)],tint);
+      }else{
+        const curve=u=>[x0+length*u,y-Math.sin(Math.PI*u)*flow*Math.min(.16,length*.045),flow*.075*Math.sin(3*Math.PI*u+n)];
+        tube(mesh,curve,u=>radius*(.86+.14*Math.cos(4*Math.PI*u))*(.28+.72*Math.sin(Math.PI*u)**.22),tint,Math.max(12,Math.ceil(length*18)),18);
+        ellipsoid(mesh,curve(0),[radius*.28,radius*.28,radius*.28],tint);
+        ellipsoid(mesh,curve(1),[radius*.28,radius*.28,radius*.28],tint);
+      }
+      if(n<stage){
+        for(const target of [interval.left+(interval.right-interval.left)*ratio/2,interval.right-(interval.right-interval.left)*ratio/2]){
+          const endX=(target-.5)*span;
+          tube(mesh,u=>[mid+(endX-mid)*u,y-u*.86-flow*.12*Math.sin(Math.PI*u),-.13],0.007,tint,18,6);
+        }
+      }
+      if(flow>.05 && material!=='droplets'){
+        const dropRadius=Math.min(length*.1,.11)*(.6+flow*.4);
+        const dropY=y-.15-flow*.14;
+        tube(mesh,u=>[mid,y-u*(.15+flow*.14),0],Math.max(.004,dropRadius*.14),tint,7,7);
+        ellipsoid(mesh,[mid,dropY-dropRadius*.5,0],[dropRadius,dropRadius*(1.15+flow*.6),dropRadius],tint,.2);
+      }
+    }
+  });
+  return mesh.finish();
+}
+
+function buildPhysicalDrop(result){
+  if(!result?.ok)return new Float32Array();
+  const mesh=new MeshBuilder(),p=result.profile, points=p.points;
+  // All world positions below are a uniform display rescaling of the solved surface.
+  const scale=3.45/p.height, offset=-1.85;
+  const stride=Math.max(1,Math.floor(points.length/220));
+  const sampled=points.filter((_,i)=>i%stride===0);
+  if(sampled.at(-1)!==points.at(-1))sampled.push(points.at(-1));
+  mesh.surface(sampled.length-1,64,(u,v)=>{
+    const k=Math.round(u*(sampled.length-1)),q=sampled[k],a=v*2*Math.PI;
+    const normal=[Math.sin(q.psi)*Math.cos(a),-Math.cos(q.psi),Math.sin(q.psi)*Math.sin(a)];
+    return [q.r*scale*Math.cos(a),q.z*scale+offset,q.r*scale*Math.sin(a),...normal,.36];
+  });
+  const support=points.at(-1).r*scale,top=p.height*scale+offset;
+  tube(mesh,u=>[support*Math.cos(2*Math.PI*u),top,support*Math.sin(2*Math.PI*u)],.025,.95,64,10);
+  tube(mesh,u=>[support*Math.cos(2*Math.PI*u),top+.14,support*Math.sin(2*Math.PI*u)],.014,.95,64,8);
+  // A short support sleeve is scenery, not part of the computed free surface.
+  mesh.surface(1,64,(u,v)=>{
+    const a=2*Math.PI*v;
+    return [support*Math.cos(a),top+u*.14,support*Math.sin(a),Math.cos(a),0,Math.sin(a),.95];
+  });
+  return mesh.finish();
+}
+
+return {buildAtelier,buildPhysicalDrop};
+})();
+__modules["src/rendering/renderer.mjs"]=(()=>{
+const {vertexShader,fragmentShader,backgroundVertex,backgroundFragment}=__modules["src/rendering/shaders.mjs"];
+const {buildAtelier,buildPhysicalDrop}=__modules["src/geometry/meshes.mjs"];
+const {cantorLevels}=__modules["src/geometry/cantor.mjs"];
+const {hexToLinear,lookAt,perspective,multiply}=__modules["src/rendering/math.mjs"];
+function program(gl,vertex,fragment){
+  const shaders=[gl.VERTEX_SHADER,gl.FRAGMENT_SHADER].map((type,i)=>{
+    const shader=gl.createShader(type);gl.shaderSource(shader,i===0?vertex:fragment);gl.compileShader(shader);
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){const message=gl.getShaderInfoLog(shader);gl.deleteShader(shader);throw new Error(message);}
+    return shader;
+  });
+  const p=gl.createProgram();for(const shader of shaders)gl.attachShader(p,shader);gl.linkProgram(p);
+  for(const shader of shaders)gl.deleteShader(shader);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS)){const message=gl.getProgramInfoLog(p);gl.deleteProgram(p);throw new Error(message);}
+  return p;
+}
+
+class WebGLRenderer {
+  constructor(canvas){
+    this.canvas=canvas;this.kind='WebGL2';this.camera={yaw:0,pitch:.10,zoom:1};
+    const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,preserveDrawingBuffer:true});
+    if(!gl)throw new Error('WebGL2 is not available.');
+    this.gl=gl;this.program=program(gl,vertexShader,fragmentShader);this.bg=program(gl,backgroundVertex,backgroundFragment);
+    this.locations=Object.fromEntries(['uViewProjection','uCamera','uColourA','uColourB','uBackground','uRoughness','uIor','uExposure','uLightAngle','uMaterial'].map(k=>[k,gl.getUniformLocation(this.program,k)]));
+    this.bgLocations=Object.fromEntries(['uColourA','uColourB','uBackground'].map(k=>[k,gl.getUniformLocation(this.bg,k)]));
+    this.vao=gl.createVertexArray();this.buffer=gl.createBuffer();gl.bindVertexArray(this.vao);gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);
+    for(const [index,size,offset] of [[0,3,0],[1,3,12],[2,1,24]]){gl.enableVertexAttribArray(index);gl.vertexAttribPointer(index,size,gl.FLOAT,false,28,offset);}
+    this.count=0;this.key='';this.result=null;
+    this.observer=new ResizeObserver(()=>this.draw());this.observer.observe(canvas);
+    canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();this.lost=true;canvas.dispatchEvent(new CustomEvent('renderlost',{bubbles:true}));});
+    canvas.addEventListener('webglcontextrestored',()=>location.reload());
+  }
+  update(state,result){
+    this.state=state;
+    const v=state.visual;
+    const key=state.mode==='atelier'?JSON.stringify([v.stage,v.ratio,v.flow,v.material]):'capillary';
+    if(key!==this.key||(state.mode==='capillary'&&result!==this.result)){
+      const vertices=state.mode==='atelier'?buildAtelier(v):buildPhysicalDrop(result);
+      this.gl.bindBuffer(this.gl.ARRAY_BUFFER,this.buffer);this.gl.bufferData(this.gl.ARRAY_BUFFER,vertices,this.gl.STATIC_DRAW);
+      this.count=vertices.length/7;this.key=key;this.result=result;
+    }
+    this.draw();
+  }
+  draw(){
+    if(!this.state||this.lost)return;
+    const gl=this.gl,rect=this.canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+    const width=Math.max(1,Math.round(rect.width*dpr)),height=Math.max(1,Math.round(rect.height*dpr));
+    if(this.canvas.width!==width||this.canvas.height!==height){this.canvas.width=width;this.canvas.height=height;}
+    gl.viewport(0,0,width,height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const v=this.state.visual,colours={uColourA:hexToLinear(v.colourA),uColourB:hexToLinear(v.colourB),uBackground:hexToLinear(v.background)};
+    gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.useProgram(this.bg);gl.bindVertexArray(null);
+    for(const [key,value] of Object.entries(colours))gl.uniform3fv(this.bgLocations[key],value);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    if(!this.count)return;
+    const aspect=width/height,base=this.state.mode==='atelier'?10.2:7.6;
+    const distance=base*Math.max(1,.95/aspect)*this.camera.zoom,{yaw,pitch}=this.camera;
+    const eye=[Math.sin(yaw)*Math.cos(pitch)*distance,Math.sin(pitch)*distance,Math.cos(yaw)*Math.cos(pitch)*distance];
+    const matrix=multiply(perspective(.6,aspect,.1,100),lookAt(eye,[0,0,0]));
+    gl.enable(gl.DEPTH_TEST);gl.useProgram(this.program);gl.bindVertexArray(this.vao);
+    gl.uniformMatrix4fv(this.locations.uViewProjection,false,matrix);gl.uniform3fv(this.locations.uCamera,eye);
+    for(const [key,value] of Object.entries(colours))gl.uniform3fv(this.locations[key],value);
+    gl.uniform1f(this.locations.uRoughness,v.roughness);gl.uniform1f(this.locations.uIor,v.ior);gl.uniform1f(this.locations.uExposure,v.exposure);
+    gl.uniform1f(this.locations.uLightAngle,v.lightAngle*Math.PI/180);gl.uniform1i(this.locations.uMaterial,{alloy:0,jelly:1,droplets:2}[v.material]);
+    gl.drawArrays(gl.TRIANGLES,0,this.count);
+  }
+  rotate(dx,dy=0){this.camera.yaw+=dx;this.camera.pitch=Math.max(-.65,Math.min(.65,this.camera.pitch+dy));this.draw();}
+  zoom(factor){this.camera.zoom=Math.max(.6,Math.min(1.7,this.camera.zoom*factor));this.draw();}
+  resetCamera(){this.camera={yaw:0,pitch:.10,zoom:1};this.draw();}
+}
+
+class CanvasRenderer {
+  constructor(canvas,reason){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.kind='2D fallback';this.reason=reason;this.observer=new ResizeObserver(()=>this.draw());this.observer.observe(canvas);}
+  update(state,result){this.state=state;this.result=result;this.draw();}
+  draw(){
+    if(!this.state)return;
+    const rect=this.canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=rect.width,h=rect.height;
+    this.canvas.width=w*dpr;this.canvas.height=h*dpr;const ctx=this.ctx;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const v=this.state.visual;ctx.fillStyle=v.background;ctx.fillRect(0,0,w,h);
+    const gradient=ctx.createLinearGradient(w*.25,0,w*.7,0);
+    gradient.addColorStop(0,v.colourA);gradient.addColorStop(.3,'#fff8e6');gradient.addColorStop(.45,v.colourA);gradient.addColorStop(.65,'#44404a');gradient.addColorStop(.78,v.colourB);gradient.addColorStop(1,'#fbf8f2');
+    ctx.fillStyle=gradient;ctx.strokeStyle=gradient;ctx.lineCap='round';
+    if(this.state.mode==='atelier'){
+      const rows=cantorLevels(v.stage,v.ratio),pad=28,dy=(h-110)/(rows.length+1),top=55;
+      for(const [n,row] of rows.entries())for(const p of row){
+        const x=pad+p.left*(w-2*pad),ww=(p.right-p.left)*(w-2*pad),y=top+(n+.5)*dy;
+        if(v.material==='droplets'){ctx.beginPath();ctx.arc(x+ww/2,y,Math.min(ww*.35,15),0,2*Math.PI);ctx.fill();}
+        else{ctx.beginPath();ctx.roundRect(x,y-8,ww,16,Math.min(8,ww/2));ctx.fill();}
+      }
+    }else if(this.result?.ok){
+      const p=this.result.profile,scale=Math.min((h-110)/p.height,(w-70)/(2*Math.max(...p.points.map(q=>q.r))));
+      const bottom=h*.5+p.height*scale*.5;ctx.beginPath();
+      p.points.forEach((q,i)=>{const x=w*.5+q.r*scale,y=bottom-q.z*scale;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+      for(let i=p.points.length-1;i>=0;i--){const q=p.points[i];ctx.lineTo(w*.5-q.r*scale,bottom-q.z*scale);}
+      ctx.closePath();ctx.fill();
+    }
+  }
+  rotate(){} zoom(){} resetCamera(){}
+}
+
+function createRenderer(canvas){
+  try{return new WebGLRenderer(canvas);}catch(error){
+    const replacement=canvas.cloneNode(true);canvas.replaceWith(replacement);
+    return new CanvasRenderer(replacement,error.message);
+  }
+}
+
+return {WebGLRenderer,createRenderer};
+})();
+__modules["src/physics/materials.mjs"]=(()=>{
+/** Material numbers are independent of visual shader colours. See docs/sources.md. */
+function waterSurfaceTension(temperatureK = 293.15) {
+  if (!Number.isFinite(temperatureK) || temperatureK < 273.16 || temperatureK >= 647.096) throw new RangeError('Water surface-tension fit: 273.16 <= T < 647.096 K.');
+  const tau = 1 - temperatureK / 647.096;
+  return 0.2358 * tau ** 1.256 * (1 - 0.625 * tau);
+}
+
+function liquidGold(temperatureK = 1400) {
+  // Intersection of the two published measurement ranges. No extrapolation.
+  if (!Number.isFinite(temperatureK) || temperatureK < 1354 || temperatureK > 1800) throw new RangeError('Combined gold fits: 1354 <= T <= 1800 K.');
+  return {
+    temperatureK,
+    density: 17400 - 1.44 * (temperatureK - 1337),
+    surfaceTension: (1138 - 0.15 * (temperatureK - 1337)) / 1000,
+  };
+}
+
+const FLUIDS = Object.freeze({
+  gold: Object.freeze({label: 'Liquid gold · 1400 K', ...liquidGold(), ambientDensity: 0}),
+  water: Object.freeze({label: 'Water reference · 20 °C', temperatureK: 293.15, density: 998.2, surfaceTension: waterSurfaceTension(), ambientDensity: 0}),
+});
+
+const DEFAULT_PHYSICS = Object.freeze({
+  radiusMm: 0.9, nozzleRatio: 0.55, gravity: 9.80665,
+  density: FLUIDS.gold.density, ambientDensity: 0, surfaceTension: FLUIDS.gold.surfaceTension,
+});
+
+return {waterSurfaceTension,liquidGold,FLUIDS,DEFAULT_PHYSICS};
+})();
+__modules["src/physics/capillary.mjs"]=(()=>{
+/**
+ * Axisymmetric Young–Laplace equilibrium, SI input, dimensionless integration.
+ * Fixed volume V=4*pi*R^3/3 and circular support radius a=nozzleRatio*R.
+ * z points UP from the bottom apex; gravity points DOWN.
+ * See docs/physics.md for equations, branch selection and limitations.
+ */
+const {DEFAULT_PHYSICS}=__modules["src/physics/materials.mjs"];
+const MODEL_VERSION = 'young-laplace-compact-v1';
+const TARGET_VOLUME = 4 * Math.PI / 3;
+
+function validatePhysics(input) {
+  const p = {...DEFAULT_PHYSICS, ...input};
+  const bounds = {radiusMm: [0.1, 3], nozzleRatio: [0.2, 0.85], gravity: [0, 40], density: [1, 25000], ambientDensity: [0, 20000], surfaceTension: [0.01, 5]};
+  for (const [key, [min, max]] of Object.entries(bounds)) {
+    if (typeof p[key] !== 'number' || !Number.isFinite(p[key]) || p[key] < min || p[key] > max) throw new RangeError(`${key} must be a finite number in [${min}, ${max}].`);
+  }
+  if (p.density <= p.ambientDensity) throw new RangeError('The drop must be denser than its surroundings in this pendant-drop model.');
+  return Object.fromEntries(Object.keys(bounds).map(key => [key, p[key]]));
+}
+
+function physicalScales(input) {
+  const p = validatePhysics(input), radius = p.radiusMm / 1000, densityContrast = p.density - p.ambientDensity;
+  const bond = densityContrast * p.gravity * radius ** 2 / p.surfaceTension;
+  return {radius, densityContrast, bond, targetVolumeM3: TARGET_VOLUME * radius ** 3,
+    capillaryLengthM: p.gravity === 0 ? null : Math.sqrt(p.surfaceTension / (densityContrast * p.gravity))};
+}
+
+function rhs(y, b, bond) {
+  const [r, z, psi] = y;
+  const sin = Math.sin(psi);
+  return [Math.cos(psi), sin, 2 / b - bond * z - sin / r, Math.PI * r * r * sin, 2 * Math.PI * r];
+}
+
+function rk4(y, h, b, bond) {
+  const k1 = rhs(y, b, bond);
+  const k2 = rhs(y.map((v, i) => v + h * k1[i] / 2), b, bond);
+  const k3 = rhs(y.map((v, i) => v + h * k2[i] / 2), b, bond);
+  const k4 = rhs(y.map((v, i) => v + h * k3[i]), b, bond);
+  return y.map((v, i) => v + h * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) / 6);
+}
+
+/** Integrate to the first descending-radius intersection with the support. */
+function integrateProfile(b, bond, supportRatio, {step = 0.004, collect = false} = {}) {
+  if (![b, bond, supportRatio, step].every(Number.isFinite) || b <= 0 || bond < 0 || supportRatio <= 0 || step < 0.0005 || step > 0.02) throw new RangeError('Invalid integration arguments.');
+  const epsilon = 1e-5;
+  let s = epsilon;
+  let y = [epsilon, epsilon ** 2 / (2 * b), epsilon / b, Math.PI * epsilon ** 4 / (4 * b), Math.PI * epsilon ** 2];
+  const points = collect ? [{s: 0, r: 0, z: 0, psi: 0, volume: 0, area: 0}] : null;
+  let exceededSupport = false;
+  for (let k = 0; k < Math.ceil(12 / step); k++) {
+    if (collect) points.push({s, r: y[0], z: y[1], psi: y[2], volume: y[3], area: y[4]});
+    const next = rk4(y, step, b, bond);
+    if (y[0] > supportRatio) exceededSupport = true;
+    if (exceededSupport && y[0] > supportRatio && next[0] <= supportRatio && next[2] > Math.PI / 2 && next[2] < Math.PI) {
+      // Resolve the boundary event by reintegration; no clipped final segment.
+      let lo = 0, hi = step;
+      for (let j = 0; j < 26; j++) {
+        const mid = (lo + hi) / 2;
+        if (rk4(y, mid, b, bond)[0] > supportRatio) lo = mid; else hi = mid;
+      }
+      const ds = (lo + hi) / 2, end = rk4(y, ds, b, bond);
+      if (collect) points.push({s: s + ds, r: end[0], z: end[1], psi: end[2], volume: end[3], area: end[4]});
+      return {ok: true, b, volume: end[3], height: end[1], area: end[4], psi: end[2], arcLength: s + ds, points};
+    }
+    if (!next.every(Number.isFinite) || next[0] <= 0 || next[1] < 0 || next[2] <= 0 || next[2] >= Math.PI || next[0] > 4 || next[1] > 8) return {ok: false};
+    y = next; s += step;
+  }
+  return {ok: false};
+}
+
+function solvePendantDrop(input = {}, options = {}) {
+  const params = validatePhysics(input), scales = physicalScales(params);
+  const step = options.step ?? 0.004;
+  if (!Number.isFinite(step) || step < 0.0005 || step > 0.02) throw new RangeError('Integration step must be in [0.0005, 0.02].');
+  const {bond} = scales;
+  let previous = null, bracket = null;
+  // Deliberately bounded branch search. A miss is not proof of detachment.
+  for (let i = 0; i <= 160; i++) {
+    const b = 0.18 + i * (1.62 / 160);
+    const result = integrateProfile(b, bond, params.nozzleRatio, {step});
+    if (!result.ok) {previous = null; continue;}
+    if (previous && previous.volume <= TARGET_VOLUME && result.volume >= TARGET_VOLUME) {bracket = [previous.b, b]; break;}
+    previous = result;
+  }
+  if (!bracket) return {ok: false, model: MODEL_VERSION, params, scales,
+    reason: 'No compact attached profile found in this search. Try a smaller drop, lower gravity, a wider support, or higher surface tension. This is not a detachment prediction.'};
+  let [lo, hi] = bracket;
+  for (let i = 0; i < 32; i++) {
+    const mid = (lo + hi) / 2, result = integrateProfile(mid, bond, params.nozzleRatio, {step});
+    if (!result.ok) return {ok: false, model: MODEL_VERSION, params, scales, reason: 'The bracket crossed a branch boundary. Choose a nearby parameter set.'};
+    if (result.volume < TARGET_VOLUME) lo = mid; else hi = mid;
+  }
+  const profile = integrateProfile((lo + hi) / 2, bond, params.nozzleRatio, {step, collect: true});
+  const volumeError = Math.abs(profile.volume / TARGET_VOLUME - 1);
+  if (!profile.ok || volumeError > 1e-6) return {ok: false, model: MODEL_VERSION, params, scales, reason: 'The volume constraint did not converge.'};
+  const radius = scales.radius;
+  let forceResidual = 0;
+  for (const p of profile.points) {
+    // Independent first integral: pressure force + weight = capillary force.
+    const residual = (2 / profile.b - bond * p.z) * Math.PI * p.r ** 2 + bond * p.volume - 2 * Math.PI * p.r * Math.sin(p.psi);
+    forceResidual = Math.max(forceResidual, Math.abs(residual));
+  }
+  return {ok: true, model: MODEL_VERSION, params, scales, profile,
+    metrics: {volumeError, forceResidual, volumeMicrolitres: profile.volume * radius ** 3 * 1e9,
+      heightMm: profile.height * params.radiusMm, widthMm: 2 * Math.max(...profile.points.map(p => p.r)) * params.radiusMm,
+      supportRadiusMm: params.nozzleRatio * params.radiusMm, apexPressurePa: 2 * params.surfaceTension / (profile.b * radius),
+      freeSurfaceAreaMm2: profile.area * radius ** 2 * 1e6},
+    numerical: {step, method: 'RK4; boundary event bisection; fixed-volume shooting', branch: 'first bracket on bounded compact-profile search', stabilityTested: false}};
+}
+
+return {MODEL_VERSION,validatePhysics,physicalScales,integrateProfile,solvePendantDrop};
+})();
+__modules["src/ui/presets.mjs"]=(()=>{
+const {DEFAULT_PHYSICS,FLUIDS}=__modules["src/physics/materials.mjs"];
+const {validatePhysics}=__modules["src/physics/capillary.mjs"];
+const PALETTES=Object.freeze({
+  alloy:{name:'Gold & silver',colourA:'#edbd65',colourB:'#c9dfef',background:'#11121b'},
+  tide:{name:'Iridescent tide',colourA:'#67dfcf',colourB:'#ba99f8',background:'#101a2b'},
+  cherry:{name:'Cherry & moonlight',colourA:'#ed80ad',colourB:'#c4cefa',background:'#221322'},
+  moss:{name:'Gold & moss',colourA:'#e7bd6a',colourB:'#a9bf91',background:'#101f18'},
+});
+function defaultState(){return {format:'leaving-flatland/v1',mode:'atelier',fluidPreset:'gold',physics:{...DEFAULT_PHYSICS},visual:{
+  material:'alloy',...PALETTES.alloy,stage:4,ratio:1/3,flow:.55,roughness:.18,ior:1.45,exposure:1.45,lightAngle:0,
+}};}
+
+function parsePreset(text){
+  if(typeof text!=='string'||text.length>250000)throw new Error('Choose a preset JSON file smaller than 250 KB.');
+  const p=JSON.parse(text);
+  if(!p||p.format!=='leaving-flatland/v1')throw new Error('This is not a Leaving Flatland v1 preset.');
+  if(!['atelier','capillary'].includes(p.mode))throw new Error('Unknown view in preset.');
+  if(!['gold','water','custom'].includes(p.fluidPreset))throw new Error('Unknown fluid preset.');
+  for(const key of ['physics','visual'])if(!p[key]||typeof p[key]!=='object'||Array.isArray(p[key]))throw new Error(`Missing or invalid ${key} settings.`);
+  const defaults=defaultState(),v={...defaults.visual,...p.visual};
+  if(!['alloy','jelly','droplets'].includes(v.material))throw new Error('Unknown material.');
+  for(const key of ['colourA','colourB','background'])if(!/^#[\da-f]{6}$/i.test(v[key]))throw new Error(`Invalid ${key}.`);
+  for(const [key,min,max] of [['stage',0,5],['ratio',.25,.5],['flow',0,1.5],['roughness',.04,.8],['ior',1.05,2.1],['exposure',.3,3],['lightAngle',-180,180]]){
+    if(typeof v[key]!=='number'||!Number.isFinite(v[key])||v[key]<min||v[key]>max)throw new Error(`Invalid ${key}.`);
+  }
+  if(!Number.isInteger(v.stage)||![1/3,1/4,1/2].some(r=>Math.abs(r-v.ratio)<1e-12))throw new Error('Invalid construction rule.');
+  const visual=Object.fromEntries(['material','colourA','colourB','background','stage','ratio','flow','roughness','ior','exposure','lightAngle'].map(k=>[k,v[k]]));
+  const physics=validatePhysics(p.physics),reference=FLUIDS[p.fluidPreset];
+  const matchesReference=!reference||['density','ambientDensity','surfaceTension'].every(k=>Math.abs(physics[k]-reference[k])<1e-10);
+  return {format:p.format,mode:p.mode,fluidPreset:matchesReference?p.fluidPreset:'custom',physics,visual};
+}
+
+function serializePreset(state){return JSON.stringify(parsePreset(JSON.stringify(state)),null,2)+'\n';}
+
+return {PALETTES,defaultState,parsePreset,serializePreset};
+})();
+__modules["src/ui/exports.mjs"]=(()=>{
+function saveBlob(blob,filename){
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function saveText(text,filename,type='application/json'){saveBlob(new Blob([text],{type}),filename);}
+async function savePNG(renderer){
+  renderer.draw();
+  const blob=await new Promise(resolve=>renderer.canvas.toBlob(resolve,'image/png'));
+  if(!blob)throw new Error('The image could not be exported.');
+  saveBlob(blob,'leaving-flatland.png');
+}
+function profileCSV(result){
+  if(!result?.ok)throw new Error('Solve a droplet before exporting its profile.');
+  const radiusMm=result.params.radiusMm;
+  return 'arc_length_mm,radius_mm,height_from_apex_mm,tangent_angle_rad,cumulative_volume_uL,cumulative_free_area_mm2\n'+result.profile.points.map(p=>[
+    p.s*radiusMm,p.r*radiusMm,p.z*radiusMm,p.psi,p.volume*radiusMm**3,p.area*radiusMm**2,
+  ].map(v=>v.toPrecision(12)).join(',')).join('\n')+'\n';
+}
+
+return {saveBlob,saveText,savePNG,profileCSV};
+})();
+__modules["src/main.mjs"]=(()=>{
+const {createRenderer}=__modules["src/rendering/renderer.mjs"];
+const {defaultState,PALETTES,parsePreset,serializePreset}=__modules["src/ui/presets.mjs"];
+const {savePNG,saveText,profileCSV}=__modules["src/ui/exports.mjs"];
+const {solvePendantDrop,validatePhysics}=__modules["src/physics/capillary.mjs"];
+const {FLUIDS}=__modules["src/physics/materials.mjs"];
+const {cantorMetrics}=__modules["src/geometry/cantor.mjs"];
+const $=id=>document.getElementById(id);
+let state=defaultState(),result=null,requestId=0,timer=null,orbitId=null,worker=null,lastFrame=0;
+const renderer=createRenderer($('scene'));
+$('startup-message').hidden=true;
+$('render-kind').textContent=renderer.kind==='WebGL2'?'3D MATERIAL STUDY':'2D FALLBACK';
+if(renderer.kind!=='WebGL2'){$('drag-hint').textContent='Shaded profile';for(const id of ['rotate-left','rotate-right','zoom-in','zoom-out','orbit-toggle'])$(id).disabled=true;}
+try{
+  if(!window.FLATLAND_STANDALONE&&typeof Worker!=='undefined'){
+    worker=new Worker(new URL('./physics/worker.mjs',document.baseURI),{type:'module'});
+    worker.onmessage=({data})=>receive(data);
+    worker.onerror=()=>{worker.terminate();worker=null;if(state.mode==='capillary')requestSolve();};
+  }
+}catch{worker=null;}
+
+function feedback(message,error=false){$('feedback').textContent=message;$('feedback').classList.toggle('error',error);}
+function message(text){$('stage-message').textContent=text;$('stage-message').hidden=!text;}
+function pressed(selector,attribute,value){for(const b of document.querySelectorAll(selector))b.setAttribute('aria-pressed',String(b.getAttribute(attribute)===value));}
+function setMetrics(labels,values){labels.forEach((v,i)=>$('metric-label-'+(i+1)).textContent=v);values.forEach((v,i)=>$('metric-'+(i+1)).textContent=v);}
+
+function syncControls(){
+  const v=state.visual,p=state.physics;
+  const values={'roughness':v.roughness,'ior':v.ior,'colour-a':v.colourA,'colour-b':v.colourB,'background':v.background,'light-angle':v.lightAngle,'exposure':v.exposure,'rule':v.ratio,'depth':v.stage,'flow':v.flow,'fluid':state.fluidPreset,'surface-tension':p.surfaceTension,'density':p.density,'drop-radius':p.radiusMm,'gravity':p.gravity,'support':p.nozzleRatio};
+  for(const [id,value] of Object.entries(values))$(id).value=String(value);
+  pressed('[data-mode]','data-mode',state.mode);pressed('[data-material]','data-material',v.material);
+  const palette=Object.entries(PALETTES).find(([,x])=>['colourA','colourB','background'].every(k=>x[k].toLowerCase()===v[k].toLowerCase()))?.[0];
+  pressed('[data-palette]','data-palette',palette??'custom');
+  $('ior-field').hidden=v.material==='alloy';
+  $('atelier-controls').hidden=state.mode!=='atelier';$('physics-controls').hidden=state.mode!=='capillary';
+  updateLabels();
+}
+function updateLabels(){
+  const v=state.visual,p=state.physics;
+  for(const [id,value] of Object.entries({'roughness-value':v.roughness.toFixed(2),'ior-value':v.ior.toFixed(2),'light-angle-value':Math.round(v.lightAngle)+'°','exposure-value':v.exposure.toFixed(2),'depth-value':String(v.stage),'flow-value':v.flow.toFixed(2),'drop-radius-value':p.radiusMm.toFixed(2),'gravity-value':p.gravity.toFixed(2),'support-value':p.nozzleRatio.toFixed(2)}))$(id).textContent=value;
+  const names={alloy:'Molten alloy',jelly:'Translucent jelly',droplets:'Glass droplets'};
+  $('stage-caption').textContent=names[v.material];
+  $('study-number').textContent=state.mode==='atelier'?'STUDY 01':'STUDY 02';
+  $('study-title').textContent=state.mode==='atelier'?'The first absence':'Leaving Flatland';
+  $('stage-mode').textContent=state.mode==='atelier'?'ARTISTIC CONSTRUCTION':'CALCULATED EQUILIBRIUM';
+  $('stage-label').textContent=state.mode==='atelier'?'Stage '+v.stage:'Fixed volume';
+  if(state.mode==='atelier'){
+    const m=cantorMetrics(v.stage,v.ratio);
+    setMetrics(['Retained intervals','Length retained','Limiting dimension'],[String(m.count),(m.retainedLength*100).toFixed(2)+'%',m.limitDimension.toFixed(3)]);
+    $('model-status').textContent='Finite Cantor intervals; thickness, hanging threads and deformation are artistic. Bisection counts partition pieces, not separated components.';
+    $('calculation-note').innerHTML='<p>The intervals follow a finite Cantor construction. The shader adds reflection and an artistic interpretation of transmission. Materials and light do not change interval locations.</p><p>The dimension shown belongs to the infinite limiting set. A finite union of positive-length intervals has dimension 1.</p>';
+    renderer.canvas.setAttribute('aria-label',`${names[v.material]} interpretation of a stage ${v.stage} Cantor construction: ${m.count} intervals, ${(m.retainedLength*100).toFixed(2)} percent length retained. Hanging threads and thickness are artistic.`);
+  }else{
+    $('calculation-note').innerHTML='<p>A numerical Young–Laplace solve balances curvature, surface tension and hydrostatic pressure. Drop volume and support radius are prescribed; apex pressure is found by shooting.</p><p>Only stationary, axisymmetric shapes on a compact branch are searched. Flow, breakup, coalescence, viscosity and stability are not calculated. Shaders provide artistic optics.</p><p>Gas density is neglected in the reference presets. The drop is uniformly fitted to the frame; read the millimetre measurements for physical size.</p>';
+  }
+  $('export-profile').disabled=state.mode!=='capillary'||!result?.ok;
+  $('export-model').disabled=state.mode!=='capillary'||!result?.ok;
+}
+function render(){updateLabels();renderer.update(state,result);}
+function receive(data){
+  if(data.id!==requestId||state.mode!=='capillary')return;
+  if(data.error){result=null;message(data.error);$('model-status').textContent=data.error;feedback(data.error,true);setMetrics(['Bond number','Volume · µL','Height · mm'],['—','—','—']);}
+  else{
+    result=data.result;
+    if(result.ok){
+      message('');feedback('');
+      setMetrics(['Bond number','Volume · µL','Height · mm'],[result.scales.bond.toFixed(3),result.metrics.volumeMicrolitres.toFixed(3),result.metrics.heightMm.toFixed(3)]);
+      $('model-status').textContent=`Volume error ${(result.metrics.volumeError*100).toExponential(1)}%. Support radius ${result.metrics.supportRadiusMm.toFixed(3)} mm. Stationary shape; stability and breakup are not calculated.`;
+      renderer.canvas.setAttribute('aria-label',`Calculated pendant droplet, ${result.metrics.heightMm.toFixed(3)} millimetres high, volume ${result.metrics.volumeMicrolitres.toFixed(3)} microlitres, Bond number ${result.scales.bond.toFixed(3)}. The shader does not change the physical shape.`);
+    }else{
+      message(result.reason);$('model-status').textContent=result.reason;
+      setMetrics(['Bond number','Target volume · µL','Height · mm'],[result.scales.bond.toFixed(3),(result.scales.targetVolumeM3*1e9).toFixed(3),'—']);
+      renderer.canvas.setAttribute('aria-label','No physical profile displayed: '+result.reason);
+    }
+  }
+  render();
+}
+function requestSolve(){
+  clearTimeout(timer);const id=++requestId;result=null;
+  if(state.mode!=='capillary'){message('');render();return;}
+  message('Balancing the drop…');setMetrics(['Bond number','Volume · µL','Height · mm'],['—','—','—']);$('model-status').textContent='Finding a stationary profile at the chosen volume and support.';render();
+  timer=setTimeout(()=>{
+    const params={...state.physics};
+    try{
+      validatePhysics(params);
+      if(worker)worker.postMessage({id,params});
+      else setTimeout(()=>{if(id!==requestId)return;try{receive({id,result:solvePendantDrop(params)});}catch(error){receive({id,error:error.message});}},0);
+    }catch(error){receive({id,error:error.message});}
+  },100);
+}
+
+for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{state.mode=b.dataset.mode;syncControls();renderer.resetCamera();requestSolve();});
+for(const b of document.querySelectorAll('[data-material]'))b.addEventListener('click',()=>{state.visual.material=b.dataset.material;syncControls();render();});
+for(const b of document.querySelectorAll('[data-palette]'))b.addEventListener('click',()=>{Object.assign(state.visual,PALETTES[b.dataset.palette]);syncControls();render();});
+for(const [id,key] of [['colour-a','colourA'],['colour-b','colourB'],['background','background']])$(id).addEventListener('input',()=>{state.visual[key]=$(id).value;syncControls();render();});
+for(const [id,key] of [['roughness','roughness'],['ior','ior'],['light-angle','lightAngle'],['exposure','exposure'],['depth','stage'],['flow','flow'],['rule','ratio']])$(id).addEventListener('input',()=>{state.visual[key]=Number($(id).value);render();});
+for(const [id,key] of [['surface-tension','surfaceTension'],['density','density'],['drop-radius','radiusMm'],['gravity','gravity'],['support','nozzleRatio']])$(id).addEventListener('input',()=>{
+  state.physics[key]=Number($(id).value);
+  if(['surfaceTension','density'].includes(key)){state.fluidPreset='custom';$('fluid').value='custom';}
+  requestSolve();
+});
+$('fluid').addEventListener('change',()=>{
+  state.fluidPreset=$('fluid').value;const fluid=FLUIDS[state.fluidPreset];
+  if(fluid)Object.assign(state.physics,{surfaceTension:fluid.surfaceTension,density:fluid.density,ambientDensity:fluid.ambientDensity});
+  syncControls();requestSolve();
+});
+for(const [id,g] of [['zero-gravity',0],['earth-gravity',9.80665]])$(id).addEventListener('click',()=>{state.physics.gravity=g;syncControls();requestSolve();});
+$('save-preset').addEventListener('click',()=>{try{saveText(serializePreset(state),'leaving-flatland-preset.json');feedback('Preset saved with its physical parameters and palette.');}catch(error){feedback(error.message,true);}});
+$('import-preset').addEventListener('click',()=>$('preset-file').click());
+$('preset-file').addEventListener('change',async()=>{
+  const file=$('preset-file').files?.[0];if(!file)return;
+  try{if(file.size>250000)throw new Error('Choose a preset smaller than 250 KB.');const next=parsePreset(await file.text());state=next;syncControls();requestSolve();feedback('Preset opened.');}catch(error){feedback(error.message,true);}finally{$('preset-file').value='';}
+});
+$('export-png').addEventListener('click',async()=>{try{await savePNG(renderer);feedback('Image saved at the current canvas resolution.');}catch(error){feedback(error.message,true);}});
+$('export-profile').addEventListener('click',()=>{try{saveText(profileCSV(result),'leaving-flatland-profile.csv','text/csv');feedback('Profile saved in millimetres and microlitres.');}catch(error){feedback(error.message,true);}});
+$('export-model').addEventListener('click',()=>{if(result?.ok)saveText(JSON.stringify({preset:JSON.parse(serializePreset(state)),calculation:result},null,2)+'\n','leaving-flatland-model.json');});
+$('reset-all').addEventListener('click',()=>{stopOrbit();state=defaultState();syncControls();renderer.resetCamera();requestSolve();feedback('Returned to the first study.');});
+for(const [id,delta] of [['rotate-left',-.22],['rotate-right',.22]])$(id).addEventListener('click',()=>renderer.rotate(delta));
+$('zoom-in').addEventListener('click',()=>renderer.zoom(.9));$('zoom-out').addEventListener('click',()=>renderer.zoom(1.1));$('reset-camera').addEventListener('click',()=>renderer.resetCamera());
+let pointer=null;
+renderer.canvas.addEventListener('pointerdown',event=>{if(renderer.kind!=='WebGL2')return;pointer={id:event.pointerId,x:event.clientX,y:event.clientY};renderer.canvas.setPointerCapture(event.pointerId);});
+renderer.canvas.addEventListener('pointermove',event=>{if(!pointer||event.pointerId!==pointer.id)return;renderer.rotate((event.clientX-pointer.x)*.006,(event.clientY-pointer.y)*.002);pointer={id:event.pointerId,x:event.clientX,y:event.clientY};});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])renderer.canvas.addEventListener(event,()=>{pointer=null;});
+function stopOrbit(){if(orbitId!==null)cancelAnimationFrame(orbitId);orbitId=null;$('orbit-toggle').setAttribute('aria-pressed','false');$('orbit-toggle').textContent='Orbit light';lastFrame=0;}
+function animate(now){
+  if(lastFrame){state.visual.lightAngle=((state.visual.lightAngle+Math.min(now-lastFrame,100)*.018+180)%360)-180;$('light-angle').value=String(state.visual.lightAngle);updateLabels();renderer.draw();}
+  lastFrame=now;orbitId=requestAnimationFrame(animate);
+}
+$('orbit-toggle').addEventListener('click',()=>{if(orbitId!==null)stopOrbit();else{$('orbit-toggle').setAttribute('aria-pressed','true');$('orbit-toggle').textContent='Pause light';orbitId=requestAnimationFrame(animate);}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopOrbit();});
+renderer.canvas.addEventListener('renderlost',()=>{stopOrbit();message('The graphics context was interrupted. Reload to restore the 3D view.');$('export-png').disabled=true;});
+syncControls();render();
+
+return {};
+})();
+})();
+</script>
+</body>
+</html>

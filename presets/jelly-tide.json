@@ -1,0 +1,26 @@
+{
+  "format": "leaving-flatland/v1",
+  "mode": "atelier",
+  "fluidPreset": "gold",
+  "physics": {
+    "radiusMm": 0.9,
+    "nozzleRatio": 0.55,
+    "gravity": 9.80665,
+    "density": 17309.28,
+    "ambientDensity": 0,
+    "surfaceTension": 1.12855
+  },
+  "visual": {
+    "material": "jelly",
+    "colourA": "#67dfcf",
+    "colourB": "#ba99f8",
+    "background": "#101a2b",
+    "stage": 4,
+    "ratio": 0.3333333333333333,
+    "flow": 0.55,
+    "roughness": 0.18,
+    "ior": 1.45,
+    "exposure": 1.45,
+    "lightAngle": 0
+  }
+}
